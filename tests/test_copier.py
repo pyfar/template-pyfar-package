@@ -231,3 +231,10 @@ def test_content_MANIFEST(default_project, desired):
     content = default_project.project_dir.joinpath(
                                     "MANIFEST.in").read_text()
     assert desired in content
+
+
+def test_content_github_pull_request_template(default_project):
+    content = default_project.project_dir.joinpath(
+                            ".github/PULL_REQUEST_TEMPLATE.md").read_text()
+    desired = 'https://github.com/pyfar/my_project/blob/HEAD/HISTORY.rst'
+    assert desired in content, f"{desired!r} is not in content"
